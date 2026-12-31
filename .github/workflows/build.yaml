@@ -30,3 +30,14 @@ jobs:
         with:
           name: todo-backend-jar
           path: backend/target/*.jar
+
+  deploy-staging:
+    needs: build
+    runs-on: ubuntu-latest
+
+    environment:
+      name: staging
+
+    steps:
+      - name: Show staging environment
+        run: echo "Deploying to ${{ vars.APP_ENV }}"
